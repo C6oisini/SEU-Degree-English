@@ -1,26 +1,24 @@
 %% =====================================================================
 %%  3 / 7   Methodology  方法                                    成员 3
-%%  仿写对象：课本 Unit 4 p.57--58 范文（三段，每段一类信息，细节放括号）、
-%%            p.60 被动语态例句、p.68--70 方法描述要点。
-%%  段落分工：Overview；Phase 1 的对象/抽样 + 步骤；Phase 2 的对象/材料 + 步骤/统计。
-%%  写法：被动 + 过去时（已做）；将做的步骤用 will be；Firstly/Secondly/After；
-%%        数字、单位、软件、缩写放括号；不用 we，不讲“本节如何组织”。
+%%  写法参考：课本 Unit 4 p.57--58、p.64 和 11 月 20 日课堂讲解。
 %% =====================================================================
 \section{Methodology}
 \label{sec:method}
 
-The study aims to examine under what conditions clinical tasks can be handed over to a medical AI agent. A qualitative literature review (Phase~1) was used to find the main themes from secondary data. A quantitative vignette experiment (Phase~2) is designed to test these themes with primary data collected by questionnaire.
+Selected sources were reviewed to find out under what conditions AI should be allowed to carry out medical tasks (Phase~1). A questionnaire was designed to see how adults with no medical training respond when AI gives advice or acts directly (Phase~2).
 
-\subsection{Phase 1: Purposive Review}
+\subsection{Phase 1: Review of Previous Studies}
 \label{sec:review}
 
-The materials were seventeen sources (nine theory papers, six test studies, one clinical study and one attitude survey) published between 2019 and 2026. They were chosen on purpose from the medical AI literature. In this way, the sources covered all levels of independence, from giving advice (L0) to working under supervision (L3). A source was kept if it was about an AI system in clinical medicine and discussed the role of humans, supervision, responsibility or trust. It also had to be peer-reviewed, or a preprint with a clear method. Sources that tested only single-turn question answering without any action, or were outside clinical medicine, were excluded.
+Seventeen sources published between 2019 and 2026 were chosen using purposive sampling. The review included peer-reviewed papers and preprints. The sources covered AI performance in health care, people's skills, checks on AI, responsibility, and trust. Sources that only looked at how AI answered one question at a time were excluded.
 
-Firstly, each source was read in the parts about the human role. Secondly, it was coded on four fields. These were the main claim, who acts on the patient or the record, the level of independence (L0--L3; \citealp{ye2025autonomy}) and the type of evidence (test, clinical, attitude survey or theory). After coding, the main claims were grouped into themes. A theme was kept if at least two sources supported it. The coded sources are listed in Table~\ref{tab:corpus}.
+For each source, the study setting and the type of AI action were recorded. The level of AI independence and the type of evidence were also recorded (Table~\ref{tab:corpus}). The main points from the sources were then compared to find common themes. A theme was kept if at least two sources supported it.
 
-\subsection{Phase 2: Vignette Experiment}
+\subsection{Phase 2: Questionnaire Study}
 \label{sec:protocol}
 
-A $2\times2\times4$ mixed design will be used. Fifty-two adult volunteers (aged 18--45 years) without medical training will be recruited through university networks and online groups. They will be randomly put into four groups of 13 according to the role of the system (advisor or agent) and whether its identity is told (AI agent or not stated). People who are easy to reach will be used as the sample because of limited time and resources. Four short made-up cases (80--120 words each) will be written. They will cover different levels of risk: changing the dose of a diabetes drug (low), stopping a blood-pressure drug (moderate), sending a chest-pain patient to urgent care (moderate to high) and sending a drug side-effect warning to a patient (high). Each case will be prepared in four versions, which differ only in the last sentence.
+Adults with no medical training were recruited through convenience sampling. The questionnaire used four short cases about medical tasks. Each case had two versions with the same background and questions. The versions differed in who made the decision and carried out the task. For example, in one version, the AI suggested a change to a patient's record. The doctor decided whether to make the change and updated the record if the change was approved. In the other version, the AI updated the record without waiting for a doctor's approval.
 
-Firstly, the four cases will be shown to each participant in a random order. Secondly, after each case, three ratings will be collected on seven-point scales: trust (three items), willingness to hand over the task (two items) and perceived risk (one item). Responsibility will be asked in one multiple-choice item. Finally, background information (age, gender and field of study) will be collected. Responses completed in less than 60 seconds will be excluded. The three trust items will be averaged. The ratings will be analysed with analysis of variance (ANOVA) using JASP, and the responsibility answers will be tested with a chi-square test. A result of $p\leq0.05$ will be considered statistically significant.
+Participants were randomly assigned to either the AI advice group or the direct AI action group. Each participant read the four cases in random order and saw only the versions for their group. After each case, participants answered three questions about trust and two about how willing they were to let AI act. These five questions used a scale from 1 to 7. Participants also answered a multiple-choice question about who should be responsible if harm occurred.
+
+The score for the question about always requiring a doctor's final approval was reversed by subtracting it from eight. For each case, each participant's three trust ratings were averaged. The two ratings of willingness to let AI act were also averaged. The two scores were then averaged separately across the four cases for each participant. Higher scores showed more trust or more willingness to let AI act. The two groups were compared on each score using Welch's two-sample t-test in JASP. Answers to the responsibility question were summarised as counts and percentages by group and case.
