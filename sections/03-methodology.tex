@@ -1,45 +1,24 @@
 %% =====================================================================
 %%  3 / 7   Methodology  方法                                    成员 3
-%%  两阶段混合方法：目的性综述 + 情景问卷实验
+%%  写法参考：课本 Unit 4 p.57--58、p.64 和 11 月 20 日课堂讲解。
 %% =====================================================================
 \section{Methodology}
 \label{sec:method}
 
-\paragraph{Design.}
-This is a mixed-methods study in two phases. Phase~1 is a purposive review that builds the corpus and derives the themes reported in Section~\ref{sec:results}. Phase~2 is a vignette experiment, specified in Section~\ref{sec:protocol}, that tests the advisor-to-agent shift on human judgements. Phase~1 is described first because the themes it produces determine what Phase~2 has to measure.
+Selected sources were reviewed to find out under what conditions AI should be allowed to carry out medical tasks (Phase~1). A questionnaire was designed to see how adults with no medical training respond when AI gives advice or acts directly (Phase~2).
 
-\subsection{Phase 1: Purposive Review}
+\subsection{Phase 1: Review of Previous Studies}
 \label{sec:review}
 
-\paragraph{Search strategy.}
-We searched PubMed, Web of Science, Scopus, IEEE Xplore, the ACM Digital Library and arXiv for work published between January 2019 and September 2026. The query combined an agent term, a clinical term and a governance term:
-\begin{quote}\small
-\texttt{("medical agent" OR "clinical agent" OR "agentic AI")\\
-AND ("human-in-the-loop" OR oversight OR accountability\\
-OR deskilling OR trust)}
-\end{quote}
-Backward and forward snowballing from the included studies supplemented the database search. We do not claim a systematic review and report no PRISMA diagram: the aim was a defensible and reproducible corpus, not an exhaustive one, and the coding below is reported so that a reader can contest it.
+Through purposive sampling, seventeen sources published between 2019 and 2026 were chosen, including both peer-reviewed papers and preprints. They covered AI performance in health care, people's skills, checks on AI, responsibility, and trust. Sources that only looked at how AI answered one question at a time were excluded.
 
-\paragraph{Selection criteria.}
-Studies were included if they (i) concern a system that plans, uses tools or executes multi-step clinical tasks, (ii) discuss the human role, oversight, accountability or trust, and (iii) are peer-reviewed or a preprint with a documented method. They were excluded if they (i) evaluate single-turn question answering with no action, (ii) report no analysis of the human--AI arrangement, or (iii) lie outside clinical medicine. Seventeen studies were retained; they are listed in Table~\ref{tab:corpus}.
+First, four items were recorded for each source: the study setting, the type of AI action, the level of AI independence and the type of evidence (Table~\ref{tab:corpus}). The main points from the sources were then compared to find common themes, and a theme was kept if at least two sources supported it.
 
-\paragraph{Extraction and coding.}
-Each study was coded on four fields: the core claim; the locus of action, that is, who acts on the patient or the record; the level of autonomy, using the four-level scheme of \citet{ye2025autonomy}; and the type of evidence, classified as benchmark, clinical, attitude survey or conceptual. Coding was deductive for the autonomy field and inductive for the thematic analysis. A theme was retained only if at least two independent sources supported it.
-
-\subsection{Phase 2: Vignette Experiment}
+\subsection{Phase 2: Questionnaire Study}
 \label{sec:protocol}
 
-\paragraph{Design.}
-A $2\times2$ between-subjects design crosses the role of the system (advisor versus agent) with disclosure (the system is identified as an AI agent versus left unspecified). Participants see four fictional vignettes at one randomly assigned condition, which keeps the vignettes within-subject while preventing contamination across conditions.
+Adults with no medical training were recruited through convenience sampling. In the questionnaire, four short cases about medical tasks were used, each with two versions that shared the same background and questions. The two versions differed in who made the decision and carried out the task. For example, one version had the AI suggest a change to a patient's record, and the doctor then decided whether to make it. If the change was approved, the doctor updated the record. In the other version, however, the AI updated the record without waiting for a doctor's approval.
 
-\paragraph{Materials.}
-Four vignettes were written to span clinical risk: oral hypoglycaemic adjustment (low), withholding an ACE inhibitor for hyperkalaemia with an urgent electrocardiogram (moderate), automatic triage escalation for chest pain (moderate to high), and an automated adverse-drug-reaction notice sent to a patient (high). Each vignette exists in four versions that differ only in the final sentence, which states either that the system recommends an action or that it has already carried it out, and either names the system as an AI agent or leaves the actor unspecified.
+The participants were randomly assigned to either the AI advice group or the direct AI action group. They read the four cases in random order, seeing only the versions for their own group. After each case, they answered three questions about trust and two about their willingness to let AI act, all on a scale from 1 to 7. A multiple-choice question also asked them who should be responsible if harm occurred.
 
-\paragraph{Measures.}
-A manipulation check asks who completed the action. Trust is measured with three seven-point items, willingness to delegate with two (one reverse-scored), responsibility attribution with a single forced-choice item, and perceived risk with one item. Background variables are collected last.
-
-\paragraph{Analysis plan.}
-Trust items are averaged after internal consistency is confirmed (Cronbach's $\alpha>0.7$). Effects are tested with a two-way analysis of variance on role and disclosure, and responsibility attribution with a chi-square test of independence. If fewer than forty valid responses are obtained, the design falls back to independent-samples $t$ tests per vignette, reported with Cohen's $d$.
-
-\paragraph{Ethics.}
-Participation is voluntary and anonymous. No real patient data are used and all vignettes are fictional. The protocol is specified in full here so that the design can be assessed independently of what it eventually measures.
+One of the willingness questions asked about always requiring a doctor's final approval, so its score was reversed by subtracting it from eight. For each case, the three trust ratings and the two willingness ratings of each participant were averaged separately. The resulting two scores were then averaged across the four cases. Higher scores showed more trust or more willingness to let AI act. Welch's two-sample t-test in JASP was used to compare the two groups on each score. As for responsibility, the answers were summarised as counts and percentages by group and case.
