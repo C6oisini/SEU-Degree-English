@@ -5,10 +5,11 @@
 \section{Results}
 \label{sec:results}
 
-\paragraph{What the corpus contains.}
-Table~\ref{tab:corpus} summarises the seventeen sources. Nine are reviews or conceptual papers, six are benchmark or system evaluations, one is a clinical observational study, and one is an attitude survey. The six evaluations examine tasks such as gathering information, giving a diagnosis, or updating a virtual health record. None of the seventeen sources follows a real clinical decision to let an agent act and records what happened after that action.
+\subsection{Phase 1: Findings from the Review}
 
-\begin{table}[t]
+Nine of the 17 sources were reviews or conceptual papers (\Cref{tab:corpus}). Six evaluated AI systems. The remaining two were a clinical observational study and a patient survey. None followed a clinician's decision to let AI carry out a task through to its outcome in routine care.
+
+\begin{table}[htbp]
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{@{}p{2.7cm}p{3.1cm}Xp{2.2cm}@{}}
@@ -38,34 +39,70 @@ Source & Setting or topic & AI role or focus & Evidence type \\
 \label{tab:corpus}
 \end{table}
 
-\subsection{Deskilling}
-In a four-centre observational study, the adenoma detection rate in colonoscopies performed without AI was 28.4\% before AI was introduced and 22.4\% after its introduction \citep{budzyn2025deskilling}. \citet{natali2025deskilling} review concerns about both losing existing skills and having fewer chances to learn new ones. \citet{hunter2024reliance} propose a related check for over-reliance: deliberately adding errors to AI advice to see whether users catch them. These sources raise two questions for oversight: whether people can still perform a task unaided and whether they can spot bad advice while using AI.
+\subsection{Conditions for Delegating Clinical Tasks}
 
-\subsection{The supervision illusion}
-The second theme concerns when a person can check or stop an AI action. \citet{ye2025autonomy} describe human checks and approval at key steps, and \citet{ong2026flight} discuss training clinicians to recognise when they should take over. In MedAgentBench, the best-performing model in the study completed 69.67\% of the virtual health record tasks, which included both reading and writing records \citep{jiang2025medagentbench}. The benchmark measured task success. It did not test how often a clinician would notice or stop an error before it affected a record.
+Four themes emerged from the review (\Cref{tab:themes}). The first two concerned clinicians' ability to intervene. In the colonoscopy study, the adenoma detection rate in unaided procedures fell from 28.4\% before regular AI use to 22.4\% afterwards \citep{budzyn2025deskilling}. Timing also mattered. Clinicians needed a chance to spot an error and stop the AI while it was still carrying out the task \citep{ye2025autonomy,ong2026flight}.
 
-\subsection{Accountability diffusion}
-The third theme concerns who is responsible for an action. \citet{habli2020accountability} discuss how control and understanding shape responsibility for clinicians, developers, and institutions. \citet{ong2026flight} also call for clear team roles and incident reporting. Taken together, these papers suggest recording who had the authority to act, what the AI did, and who was able to intervene.
+The other two themes concerned responsibility and trust. Work on accountability linked responsibility to who controlled an action and who could explain it \citep{habli2020accountability}. In the patient survey, acceptance depended on the task and on how closely the doctor was involved \citep{busch2025attitudes}. These findings informed the proposed requirements to document actions and to specify in advance which tasks the AI could carry out.
 
-\subsection{Trust under uncertainty}
-The fourth theme is how trust can depend on the task and who is involved. In a multinational survey, patients reported different views across uses of AI and generally preferred physician supervision \citep{busch2025attitudes}. \citet{ong2026flight} propose rules that tell clinicians when to trust, question, or override AI. The survey and the proposed rules both make the conditions of AI use relevant to the discussion of trust.
-
-\subsection{Synthesis: one missing object}
-Table~\ref{tab:themes} links the four themes to the proposed requirements for delegation. Deskilling points to the need to keep unaided skills. Questions about the timing of supervision point to the ability to stop an action. The responsibility theme points to a record of what happened, and differences in trust point to a clear statement of what the agent is allowed to do. Section~\ref{sec:discussion} explains how these requirements can be applied to an individual action.
-
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \setlength{\tabcolsep}{6pt}
 \begin{tabular}{@{}p{3.9cm}p{5.0cm}p{5.3cm}@{}}
 \toprule
 Theme & Representative evidence & Proposed requirement \\
 \midrule
-Deskilling              & Lower unaided detection after AI was introduced \citep{budzyn2025deskilling} & Retained unaided skill \\
-The supervision illusion & Human checks at key steps and training for takeover \citep{ye2025autonomy,ong2026flight} & Ability to stop an action \\
-Accountability diffusion & Responsibility depends partly on who had control and what they understood \citep{habli2020accountability} & A record that can be checked \\
-Trust under uncertainty  & Attitudes vary across AI uses, with a preference for physician supervision \citep{busch2025attitudes} & Stated scope of authority \\
+Deskilling & Lower detection in unaided procedures after regular AI use \citep{budzyn2025deskilling} & Retained unaided skill \\
+The supervision illusion & Checks at key steps and training for takeover \citep{ye2025autonomy,ong2026flight} & Ability to stop an action \\
+Accountability diffusion & Responsibility depended on control and understanding \citep{habli2020accountability} & A record that can be checked \\
+Trust under uncertainty & Acceptance varied by task and physician involvement \citep{busch2025attitudes} & Stated scope of authority \\
 \bottomrule
 \end{tabular}
 \caption{\textbf{Four themes and their implications for delegation.} The final column gives the requirement proposed in response to each theme.}
 \label{tab:themes}
 \end{table}
+
+\subsection{Phase 2: Questionnaire Screening and Scale Quality}
+
+The review linked trust and responsibility to the doctor's role in a task. The questionnaire examined this issue across four routine tasks. In one version, the AI advised the doctor, who decided and acted. In the other, the AI carried out the same task without waiting for approval. The example dataset contained 68 questionnaire records. Six (8.8\%) were excluded under the eligibility, attention or completion-time rules. Eligibility required an age of at least 18 years and no formal training in medicine, nursing or another health-related field. The attention check required the answer ``Disagree''. The minimum completion time was two minutes. This left 62 records, 32 in the AI advice group and 30 in the direct AI action group.
+
+The questionnaire protocol required consent before participation and specified anonymous responses. All four cases concerned hypothetical patients. The questions requested no identifying information.
+
+Internal consistency across the four-case item averages was .82 for trust (three items) and .80 for willingness (two items), as measured by Cronbach's alpha. The item on final approval by a doctor was reverse-scored. The questions drew on the review themes, and five classmates checked their wording during the pilot described in the Methodology. These steps addressed content coverage and clarity.
+
+We examined how the items related to one another in the example dataset. We averaged each item across the four cases and subtracted the corresponding group mean before calculating Pearson correlations. Correlations ranged from .55 to .59 among the three trust items. The two willingness items correlated at .68 after Q5 was reverse-scored. Correlations between trust and willingness items ranged from .29 to .53. This pattern reflected the way the example data were generated. The questionnaire included no independent measure of trust or willingness for comparison.
+
+\subsection{Trust and Willingness to Let AI Act}
+
+Across the four cases, mean trust was 4.90 in the AI advice group and 4.25 in the direct AI action group on the seven-point scale (\Cref{fig:group-scores}). The estimated difference was 0.65 points (95\% CI 0.19 to 1.12), Welch's $t(56.52) = 2.81$, $p = .007$. For trust in the AI's judgement (Q1), the advice group averaged 5.01 and the direct AI action group averaged 4.38 (\Cref{fig:item-ratings}). The gap was widest when the question concerned a family member (Q2, 5.05 vs. 4.30). Both groups gave their lowest trust ratings to feeling safe (Q3, 4.65 vs. 4.07).
+
+Mean willingness to let AI act was 4.16 in the advice group and 3.65 in the direct AI action group. The estimated difference was 0.51 points. Its confidence interval included zero (95\% CI $-0.02$ to 1.04), Welch's $t(54.67) = 1.92$, $p = .061$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/group-scores.png}
+\caption{\textbf{Trust and willingness by group.} Small dots show individual scores. Larger symbols mark group means, and horizontal lines show their 95\% confidence intervals.}
+\label{fig:group-scores}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/item-ratings.png}
+\caption{\textbf{Mean agreement with each questionnaire item across the four cases.} Q5 is shown in its original direction. A higher Q5 score indicates a stronger preference for final approval by a doctor.}
+\label{fig:item-ratings}
+\end{figure}
+
+\subsection{Perceived Responsibility if Harm Occurred}
+
+In the AI advice group, the doctor was the most frequent choice for primary responsibility in all four cases (\Cref{fig:responsibility}). The margin was narrowest for booking a test, where 14 of 32 chose the doctor and 13 chose the hospital.
+
+In the direct AI action group, the most frequent choice depended on the task. For a record update, 14 of 30 (46.7\%) chose the AI developer. In the reminder case, the developer and the hospital each received 11 of 30 responses (36.7\%). They received the same counts in the report case. When the AI booked a test, 18 of 30 (60.0\%) chose the hospital and 3 of 30 (10.0\%) chose the doctor.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figs/responsibility.png}
+\caption{\textbf{Primary responsibility if harm occurred.} Each cell shows the percentage choosing that option within the same task and group. Both panels use the same colour scale.}
+\label{fig:responsibility}
+\end{figure}
+
+\FloatBarrier
