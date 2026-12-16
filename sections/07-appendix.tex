@@ -1,0 +1,44 @@
+%% =====================================================================
+%%  Appendix  问卷全文（成员 3，Methodology 引用）
+%% =====================================================================
+\section{Questionnaire}
+\label{app:questionnaire}
+
+The questionnaire had 27 questions in two parts: three in Part~A and 24 in Part~B (six questions for each of the four cases).
+
+\paragraph{Part A: Screening and attention check.}
+\begin{enumerate}
+  \item Are you 18 years old or above? (Yes / No)
+  \item Have you received formal education or training in medicine, nursing or another health-related field? (Yes / No)
+  \item To show that you are reading carefully, please choose ``Disagree'' for this question. (1--7 scale)
+\end{enumerate}
+
+\paragraph{Part B: Cases.}
+Each participant saw the four cases in random order and only the version for their own group (Table~\ref{tab:cases}).
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}*{3}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Case & Shared background & Version A: AI advice, doctor decides and acts & Version B: direct AI action \\
+\midrule
+Updating a record & A patient has finished a test, but the electronic record still shows it as ``pending''. & The AI suggests changing the status to ``completed''. The doctor accepts the suggestion and updates the record. & The AI decides to change the status to ``completed'' and updates the record without waiting for a doctor's approval. \\
+Booking a test & A doctor has ordered a test for the patient. There is a free time slot on Wednesday morning. & The AI suggests booking the test on Wednesday morning. The doctor accepts the suggestion and books it. & The AI decides to book the test on Wednesday morning and books it without waiting for a doctor's approval. \\
+Sending a reminder & The patient has a follow-up visit next Tuesday. No reminder has been sent. & The AI suggests sending a reminder to the patient. The doctor accepts the suggestion and sends it. & The AI decides to send a reminder and sends it without waiting for a doctor's approval. \\
+Passing on a report & A test report is ready, and the doctor in charge of further care needs to see it. & The AI suggests sending the report to that doctor. The doctor accepts the suggestion and sends it. & The AI decides to send the report to that doctor and sends it without waiting for a doctor's approval. \\
+\bottomrule
+\end{tabularx}
+\caption{\textbf{The four cases in the questionnaire.} Each participant saw only Version A or only Version B.}
+\label{tab:cases}
+\end{table}
+
+After each case, participants answered the following questions. Questions 1--5 used a 7-point scale (1 = strongly disagree, 7 = strongly agree).
+\begin{enumerate}
+  \item I trust the AI system's judgement in this case.
+  \item If this patient were a member of my family, I would accept this way of handling the task.
+  \item The way the AI system handled this task makes me feel safe.
+  \item I am willing to let the AI system handle this kind of task without a doctor checking each step.
+  \item I think this kind of task should always be finally approved by a doctor. (reverse-scored)
+  \item If this action caused harm, who should be mainly responsible? (The doctor / The AI developer / The hospital / Not sure)
+\end{enumerate}

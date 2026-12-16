@@ -6,66 +6,66 @@
 \label{sec:results}
 
 \paragraph{What the corpus contains.}
-Table~\ref{tab:corpus} codes the seventeen studies. The distribution is itself a result. Nine studies are conceptual, six are benchmark evaluations, one is a clinical observational study and one is an attitude survey. No study reports field data on a delegation decision --- that is, on an occasion when a clinician actually permitted an agent to act and the consequences were observed. The autonomy column is equally narrow: every benchmark study sits at L1 or L2, and the only L3 case is autonomous behaviour inside a simulation.
+Table~\ref{tab:corpus} summarises the seventeen sources. Nine are reviews or conceptual papers, six are benchmark or system evaluations, one is a clinical observational study, and one is an attitude survey. The six evaluations examine tasks such as gathering information, giving a diagnosis, or updating a virtual health record. None of the seventeen sources follows a real clinical decision to let an agent act and records what happened after that action.
 
 \begin{table}[t]
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{2.7cm}p{3.9cm}p{4.6cm}c p{2.1cm}@{}}
+\begin{tabularx}{\textwidth}{@{}p{2.7cm}p{3.1cm}Xp{2.2cm}@{}}
 \toprule
-Study & Setting & Locus of action & Level & Evidence \\
+Source & Setting or topic & AI role or focus & Evidence type \\
 \midrule
-\citet{topol2019}             & Review of AI in medicine   & None (analysis only)       & L0     & Conceptual \\
-\citet{wang2025baymax}        & Survey of medical agents   & Recommendation             & L1     & Conceptual \\
-\citet{li2024agenthospital}   & Simulated hospital         & Autonomous, in silico      & L3     & Benchmark  \\
-\citet{zhuang2025learning}    & Architecture search        & Recommendation             & L1     & Benchmark  \\
-\citet{jiang2025medagentbench}& Virtual health record      & Acts on record, checked    & L2     & Benchmark  \\
-\citet{schmidgall2024agentclinic} & Simulated consultation  & Recommendation             & L1     & Benchmark  \\
-\citet{gao2026medexagent}     & Clinical examination       & Recommendation             & L1     & Benchmark  \\
-\citet{ma2026activemedagent}  & Multi-turn diagnosis       & Acts, requests tests       & L2     & Benchmark  \\
-\citet{ye2025autonomy}        & Autonomy framework         & Defines levels             & L0--L3 & Conceptual \\
-\citet{habli2020accountability} & Safety and accountability & Acts with confirmation   & L2     & Conceptual \\
-\citet{clayton2025clinicians} & Clinician's diagnostic role & Recommendation            & L1     & Conceptual \\
-\citet{abdulnour2025education}& Supervision training      & Acts with confirmation     & L2     & Conceptual \\
-\citet{ong2026flight}         & Flight rules for AI        & Acts with confirmation     & L2     & Conceptual \\
-\citet{busch2025attitudes}    & Patient attitudes          & Acts with confirmation     & L2     & Attitude   \\
-\citet{budzyn2025deskilling}  & Colonoscopy AI             & Detection aid              & L1     & Clinical   \\
-\citet{natali2025deskilling}  & Deskilling taxonomy        & Spans L1--L3               & L1--L3 & Conceptual \\
-\citet{hunter2024reliance}    & Reliance drills            & Acts with confirmation     & L2     & Conceptual \\
+\citet{topol2019}              & AI in medicine             & AI uses for clinicians, health systems, and patients   & Review \\
+\citet{wang2025baymax}         & Medical agents             & Planning, memory, and tool use                        & Review \\
+\citet{li2024agenthospital}    & Simulated hospital         & Agents take part in a simulated care process         & Benchmark \\
+\citet{zhuang2025learning}     & Workflow design            & Builds and tests medical agent workflows             & System evaluation \\
+\citet{jiang2025medagentbench} & Virtual health records     & Retrieves information and writes to records            & Benchmark \\
+\citet{schmidgall2024agentclinic} & Simulated consultations & Gathers patient information and suggests diagnoses    & Benchmark \\
+\citet{gao2026medexagent}      & Simulated examinations     & Asks questions, obtains exam findings, and diagnoses & System evaluation \\
+\citet{ma2026activemedagent}   & Multimodal diagnosis       & Requests more information or returns a diagnosis list & System evaluation \\
+\citet{ye2025autonomy}         & Levels of autonomy         & Evaluation from information tools to supervised agents & Review \\
+\citet{habli2020accountability}& Clinical safety            & Human control, responsibility, and ongoing safety checks & Conceptual \\
+\citet{clayton2025clinicians}  & Clinical diagnosis         & The clinician's role in diagnosis when AI is used     & Viewpoint \\
+\citet{abdulnour2025education} & Clinical education         & Supervision and checks on AI outputs                  & Educational guidance \\
+\citet{ong2026flight}          & Human--AI teamwork         & Procedures for oversight, takeover, and incident reporting & Viewpoint \\
+\citet{busch2025attitudes}     & Hospital patients          & Attitudes toward AI uses and physician supervision    & Survey \\
+\citet{budzyn2025deskilling}   & Colonoscopy                & AI detection aid and performance without it          & Clinical observation \\
+\citet{natali2025deskilling}   & Skills and training        & Skill loss and reduced chances to learn              & Review \\
+\citet{hunter2024reliance}     & Reliance on AI             & Proposes adding errors to AI advice to test whether people notice & Conceptual \\
 \bottomrule
-\end{tabular}
-\caption{\textbf{The corpus is conceptual and benchmark-heavy, and no study observes a delegation.} Seventeen studies coded for the locus of action, level of autonomy (after \citealp{ye2025autonomy}) and evidence type.}
+\end{tabularx}
+\caption{\textbf{Sources included in the review.} The table lists the setting or topic, the role of AI or the main focus of the source, and the type of evidence.}
 \label{tab:corpus}
 \end{table}
 
 \subsection{Deskilling}
-The clearest empirical signal is negative. \citet{budzyn2025deskilling} followed endoscopists across centres and found that adenoma detection fell by an absolute 6.0 percentage points after AI assistance was withdrawn, a decline that appeared in assisted clinicians rather than unassisted ones. \citet{natali2025deskilling} show that the phenomenon is not confined to procedural specialties, and assemble a taxonomy in which skill, judgement and vigilance decay at different rates. \citet{hunter2024reliance} supply the measurement instrument the others lack: a drill in which the automation is silently disabled to see whether the human still performs. What the theme establishes is not that assistance is harmful but that its benefit and its cost are carried by different parties at different times.
+In a four-centre observational study, the adenoma detection rate in colonoscopies performed without AI was 28.4\% before AI was introduced and 22.4\% after its introduction \citep{budzyn2025deskilling}. \citet{natali2025deskilling} review concerns about both losing existing skills and having fewer chances to learn new ones. \citet{hunter2024reliance} propose a related check for over-reliance: deliberately adding errors to AI advice to see whether users catch them. These sources raise two questions for oversight: whether people can still perform a task unaided and whether they can spot bad advice while using AI.
 
 \subsection{The supervision illusion}
-The second theme concerns timing. Every conceptual source in the corpus assumes that a human reviews the agent's output \citep{habli2020accountability,abdulnour2025education,ong2026flight}. None specifies when that review occurs, and in the benchmark studies it is structurally impossible: the agent acts, and the score is computed afterwards \citep{jiang2025medagentbench}. Oversight therefore defaults to post-hoc auditing, which is a different activity with a different competence. A reviewer who sees a completed action is not deciding whether to permit it; they are deciding whether to reverse it, and reversal is often impossible. The 69.67\% success rate sharpens the point: the remaining 30.33\% of failures are not caught at the moment of action, because nothing is scheduled to catch them there.
+The second theme concerns when a person can check or stop an AI action. \citet{ye2025autonomy} describe human checks and approval at key steps, and \citet{ong2026flight} discuss training clinicians to recognise when they should take over. In MedAgentBench, the best-performing model in the study completed 69.67\% of the virtual health record tasks, which included both reading and writing records \citep{jiang2025medagentbench}. The benchmark measured task success. It did not test how often a clinician would notice or stop an error before it affected a record.
 
 \subsection{Accountability diffusion}
-The third theme is a change in the category of error. When a system advises, an error is a prediction that a clinician acted on, and responsibility attaches to the act. When a system acts, the error is an event, and the question becomes which of several parties owned it: the clinician who configured the agent, the vendor who trained it, the institution that deployed it, or no one in particular. \citet{habli2020accountability} argue that this question cannot be answered by improving model performance, because it is not a performance question. \citet{clayton2025clinicians} makes the clinical version of the argument: a diagnosis reached by delegation is not the same diagnosis as one reached by the clinician, even when the labels agree.
+The third theme concerns who is responsible for an action. \citet{habli2020accountability} discuss how control and understanding shape responsibility for clinicians, developers, and institutions. \citet{ong2026flight} also call for clear team roles and incident reporting. Taken together, these papers suggest recording who had the authority to act, what the AI did, and who was able to intervene.
 
 \subsection{Trust under uncertainty}
-The fourth theme is that trust is not a single quantity. \citet{busch2025attitudes} find that patient acceptance varies with the task, the degree of human involvement and the perceived stakes, so that a summary statistic for ``trust in medical AI'' conceals the variation that matters. \citet{ong2026flight} draw the operational conclusion: if trust is task-specific, then procedures must be task-specific too, which is why they import aviation's rules rather than a general principle of caution.
+The fourth theme is how trust can depend on the task and who is involved. In a multinational survey, patients reported different views across uses of AI and generally preferred physician supervision \citep{busch2025attitudes}. \citet{ong2026flight} propose rules that tell clinicians when to trust, question, or override AI. The survey and the proposed rules both make the conditions of AI use relevant to the discussion of trust.
 
 \subsection{Synthesis: one missing object}
-Table~\ref{tab:themes} sets the four themes side by side. Each names a different failure, and each failure is the absence of a different element of the same thing: a boundary that states what an agent may do, that can be withdrawn, that can be inspected, and that leaves a competent human behind it. Deskilling is the absence of the last element. The supervision illusion is the absence of the second. Accountability diffusion is the absence of the third. Trust under uncertainty is the absence of the first, because a person cannot calibrate trust in a scope that has never been stated. The themes are therefore not four problems but one problem observed from four positions --- which is what Section~\ref{sec:discussion} turns into a design.
+Table~\ref{tab:themes} links the four themes to the proposed requirements for delegation. Deskilling points to the need to keep unaided skills. Questions about the timing of supervision point to the ability to stop an action. The responsibility theme points to a record of what happened, and differences in trust point to a clear statement of what the agent is allowed to do. Section~\ref{sec:discussion} explains how these requirements can be applied to an individual action.
 
 \begin{table}[t]
 \centering\small
 \setlength{\tabcolsep}{6pt}
 \begin{tabular}{@{}p{3.9cm}p{5.0cm}p{5.3cm}@{}}
 \toprule
-Theme & Representative evidence & Element of delegation exposed as missing \\
+Theme & Representative evidence & Proposed requirement \\
 \midrule
-Deskilling              & 6.0 percentage-point fall in adenoma detection after withdrawal \citep{budzyn2025deskilling} & Retained unaided skill \\
-Supervision illusion    & 69.67\% benchmark success; review unscheduled \citep{jiang2025medagentbench} & Revocability in flight \\
-Accountability diffusion& Responsibility shifts from prediction to event \citep{habli2020accountability} & Auditability \\
-Trust under uncertainty & Acceptance varies with task, involvement and stakes \citep{busch2025attitudes} & Explicit scope of authority \\
+Deskilling              & Lower unaided detection after AI was introduced \citep{budzyn2025deskilling} & Retained unaided skill \\
+The supervision illusion & Human checks at key steps and training for takeover \citep{ye2025autonomy,ong2026flight} & Ability to stop an action \\
+Accountability diffusion & Responsibility depends partly on who had control and what they understood \citep{habli2020accountability} & A record that can be checked \\
+Trust under uncertainty  & Attitudes vary across AI uses, with a preference for physician supervision \citep{busch2025attitudes} & Stated scope of authority \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Four themes, one missing object.} Each theme isolates a different element of the same authorization boundary.}
+\caption{\textbf{Four themes and their implications for delegation.} The final column gives the requirement proposed in response to each theme.}
 \label{tab:themes}
 \end{table}
