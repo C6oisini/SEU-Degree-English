@@ -1,46 +1,54 @@
-%% =====================================================================
-%%  5 / 7   Discussion  讨论                                    成员 5
-%% =====================================================================
+%% Part 5: Discussion
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{From accuracy to authority.}
-The four themes in Section~\ref{sec:results} bring together evidence and proposals from four areas: clinical training, human factors, responsibility, and patient attitudes. When a system recommends an action, the clinician still decides and acts. When the system acts, part of that authority moves to the system. The concerns raised in the review suggest what should be clear before that happens: what the system may do, when a person can stop it, how the action can be checked later, and which skills clinicians need to keep.
+\subsection{What changes when AI acts?}
 
-\paragraph{Governed delegation.}
-We therefore propose that any agent permitted to act clinically satisfy four requirements, which together we call \emph{governed delegation}:
-\begin{enumerate}
-  \item \emph{A stated scope.} The set of actions the agent may take is written down in advance, in clinical rather than statistical terms, and anything outside it requires a new authorization.
-  \item \emph{Revocability in flight.} The authorization can be withdrawn while the action is executing, and the agent must be able to stop in a state from which a human can resume.
-  \item \emph{Auditability afterwards.} The action leaves a record from which the decision can be reconstructed: what was proposed, what was accepted, what was executed, and by which version of the system.
-  \item \emph{Retention of the unaided skill.} The human must remain able to perform the task without the agent, and that ability must be periodically demonstrated rather than assumed.
-\end{enumerate}
-The four are conjunctive. An agent with a scope but no revocation is a scheduled accident; one with revocation but no audit trail is an unreviewable one; one with both but no retained skill leaves a human who cannot exercise the authority that the paperwork assigns them.
+In both versions of the booking case, the patient gets the same Wednesday morning appointment. Only the advice version gives the doctor a chance to decline that time before the booking takes effect. A benchmark could mark both bookings as correct while telling us little about who had permission to act.
 
-\paragraph{Three frameworks compared.}
-Table~\ref{tab:frameworks} places governed delegation beside two existing approaches. Risk-based regulation, of the kind embodied in medical device rules and the European approach to high-risk AI, regulates the system: it classifies, requires conformity assessment and mandates post-market surveillance. It says a great deal about whether a system may be marketed and nothing about whether a particular action may be taken on a particular patient. The stance-based approach, which \citet{ong2026flight} adapt from aviation, regulates the pair: it assigns roles, writes procedures and rehearses them. This is closer to what is needed, but its unit is the relationship rather than the individual delegation, so it still does not say what a single authorization must contain. Governed delegation regulates the delegation itself, and is the only one of the three whose requirements can be checked at the moment of the act.
+Drawing on the four themes in \Cref{tab:themes} (RQ1), we propose \emph{governed delegation}. The clinical team defines the agent's authority in advance and gives a designated person a way to stop an action in progress. The system records both the permission granted and the steps taken. Staff periodically demonstrate that they can complete the task unaided. The decline in unaided adenoma detection observed after regular AI use \citep{budzyn2025deskilling} illustrates why this last condition matters. A clinician who stops an agent must still know how to take over.
 
-\begin{table}[t]
-\centering\footnotesize
+\subsection{Trust and willingness to delegate}
+
+In the example dataset, mean trust was 0.65 points higher with advice than with direct action (95\% CI 0.19 to 1.12, RQ2). A doctor's visible involvement might offer reassurance. In a multinational survey, \citet{busch2025attitudes} found that hospital patients generally preferred physician-led decisions. Our cases changed both who decided and who acted, so the contribution of each remains unclear.
+
+The advice group also scored 0.51 points higher on willingness (RQ3). The 95\% confidence interval ($-0.02$ to 1.04) includes both zero and a gap of a full point. The separate tests do not establish whether the group difference was larger for trust than for willingness.
+
+The two willingness items capture different decisions. The gap between groups was 0.79 points for allowing AI to proceed without step-by-step checks (Q4) and 0.22 points for requiring final approval (Q5, original scoring in \Cref{fig:item-ratings}). A person could endorse both. For instance, a doctor could let the agent search for a free slot and prepare the booking while retaining the final decision.
+
+\subsection{Who is responsible if something goes wrong?}
+
+In all four advice cases, the doctor was the most frequent choice for primary responsibility (RQ4). For bookings, the doctor and hospital were nearly tied (14 versus 13 of 32). With direct AI action, the most frequent choice was the hospital for bookings (18 of 30) and the developer for record updates (14 of 30).
+
+People may associate scheduling with hospital procedures and record changes with software behaviour, although the questionnaire did not ask for reasons. \citet{habli2020accountability} link responsibility to what each party understood and controlled. Asking respondents to choose one party leaves shared duties unexplored and cannot determine legal liability.
+
+\subsection{Applying governed delegation}
+
+\Cref{tab:frameworks} shows how a team could move from assessing an agent's capabilities to deciding whether it may confirm a particular booking.
+
+\begin{table}[htbp]
+\centering\small
 \setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}p{3.6cm}p{2.9cm}p{4.3cm}p{3.8cm}@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
-Framework & Unit regulated & What it specifies & What it leaves out \\
+Approach & Focus & Question for the booking case \\
 \midrule
-Risk-based regulation & The system & Risk class, conformity assessment, post-market surveillance & Whether this action may be taken on this patient \\
-Stance-based collaboration \citep{ong2026flight} & The human--machine pair & Roles, procedures, rehearsal & Scope of a single delegation, and its revocation \\
-Governed delegation (this paper) & The individual delegation & Scope, revocability, audit trail, skill floor & Cost of operating at scale \\
+Levels of autonomy \citep{ye2025autonomy} & System capability & Can the agent suggest a time or confirm it? \\
+Team procedures \citep{ong2026flight} & Human--AI collaboration & Who takes over if the order changes? \\
+Governed delegation & Individual action & Who authorized this booking, when can staff stop it and what record will remain? \\
 \bottomrule
-\end{tabular}
-\caption{\textbf{Regulating the system, the pair, or the delegation.} The three frameworks answer different questions; only the third can be checked at the moment of the act.}
+\end{tabularx}
+\caption{\textbf{Three approaches to the same booking decision.}}
 \label{tab:frameworks}
 \end{table}
 
-\paragraph{Implications.}
-For education, the corollary of requirement four is that supervision be taught as a skill with assessment points, which is the direction \citet{abdulnour2025education} propose. For regulation, the corollary of requirement three is that deployment approval should require an audit schema rather than only a performance report. For design, the corollary of requirement two is that agents need an interruptible execution model, not merely a confirmation dialogue at the start; a confirmation given once, before a multi-step action, is a scope statement disguised as a check.
+Requiring approval at every step could slow routine work. A team could let the agent reserve a slot for an existing order but require it to pause if that order changes. The deadline for intervention depends on the action. Staff can cancel a booking, but they cannot recall a message the patient has read. They need time to intervene before dispatch and a log showing which order the agent used and whether it sent the message.
 
-\paragraph{Objections.}
-A first objection is that this is human oversight with more words. It is not, because oversight is a stance and delegation is a contract, and the clauses of a contract fail independently. An institution can have excellent oversight and still be unable to say what a given agent was authorized to do at 3 a.m.; conversely, a narrow scope with a working audit trail is defensible even where oversight is thin. A second objection is that four requirements per action are impractical at scale. In practice they already exist in pieces --- time-outs, second reads, audit logs, credentialing --- and the contribution is to require them jointly and in advance, rather than discovering after an incident which of them was missing.
+\subsection{Limitations and future research}
 
-\paragraph{Limitations.}
-Three limitations bound the claims. First, the review is purposive rather than systematic, so the corpus is defensible but not exhaustive, and a different search string would have produced a different seventeen. Second, coding was performed by a single coder without a second rater, so no inter-rater reliability can be reported. Third, the questionnaire in Section~\ref{sec:protocol} focuses on how adults with no medical training respond to hypothetical clinical cases. The questionnaire compares willingness to delegate when the system gives advice and when it acts.
+The purposive review may have missed relevant studies. None of the 17 sources followed a delegation through to a clinical outcome. The 62 example records illustrate the analysis and cannot establish patient preferences. The questionnaire targets a convenience sample of adults without clinical training and covers only four routine tasks. Internal consistency alone cannot establish that the two scales measure distinct concepts.
+
+A follow-up study could keep AI execution constant and vary only whether a doctor approves the booking first. In a separate simulation, researchers could change the order just before confirmation and measure how often staff stop an incorrect booking, complete the task unaided and reconstruct the event from the log. This would test whether staff can exercise the authority they formally hold.
+
+\FloatBarrier
+
